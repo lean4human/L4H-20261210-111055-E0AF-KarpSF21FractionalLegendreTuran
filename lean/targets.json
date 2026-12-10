@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-111055-E0AF-KarpSF21FractionalLegendreTuran",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For real $\\nu$ and $0<y<1$, let $F_\\nu(y)={}_2F_1(-\\nu,1+\\nu;1;y)$, where ${}_2F_1$ is the Gauss hypergeometric function. Is the following inequality true for every real $\\mu>0$, every real shift $0<\\delta<1$, and every $y$ in this interval?\n\n$$F_\\mu(y)^2 > F_{\\mu+\\delta}(y) F_{\\mu-\\delta}(y).$$",
+          "title": "Karp’s Conjecture 4 on the fractional-degree Legendre Turán inequality",
+          "value": "The conjecture asks how far the classical Turán inequality for Legendre polynomials extends when both the degree and its shift vary continuously."
+        },
+        "zh": {
+          "statement": "对实数 $\\nu$ 和 $0<y<1$，记 $F_\\nu(y)={}_2F_1(-\\nu,1+\\nu;1;y)$，其中 ${}_2F_1$ 是高斯超几何函数。对任意实数 $\\mu>0$、任意实数位移 $0<\\delta<1$ 和该区间内任意 $y$，下列不等式是否成立？\n\n$$F_\\mu(y)^2 > F_{\\mu+\\delta}(y) F_{\\mu-\\delta}(y).$$",
+          "title": "Karp 猜想 4（分数次数勒让德函数的图兰不等式）",
+          "value": "该猜想考察次数和位移均取实数时，勒让德多项式的经典图兰不等式能否推广到勒让德函数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dmitry Karp"
+        ],
+        "locator": "PDF page 52, “Curious open problems,” Conjecture 4 and the displayed Legendre Turán inequality immediately above it. The slide is repeated on PDF pages 53–54.",
+        "path": "README.md",
+        "prior_credit": "Karp presented Conjecture 4 at SF21 in 2011 and attributed the integer-degree inequality with shift one to Turán (1946). The TrureTuring contributors’ cited Lean declaration refutes the full conjecture with a rational counterexample.",
+        "revision": "a27f08572e140580709a351e10f4a6012e4e51e6",
+        "sha256": "8352aebe562cfe44f1c7393c378de64d0fe1c0285f2978f17e62fdc2f68f4ed5"
+      },
+      "state": "preparing",
+      "target_digest": "a37dce7a9da6f5edd25a5f327858b3601b8bc8af6769ab15efe2375ac518a061"
+    }
+  }
 }
