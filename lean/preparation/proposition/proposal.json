@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For real $\\nu$ and $0<y<1$, let $F_\\nu(y)={}_2F_1(-\\nu,1+\\nu;1;y)$",
+      "id": "gauss-definition",
+      "lean_fragment": "ordinaryHypergeometric (𝔸 := ℝ) (-μ) (1 + μ) 1 y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every real $\\mu>0$",
+      "id": "positive-degree",
+      "lean_fragment": "∀ (μ δ y : ℝ), 0 < μ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every real shift $0<\\delta<1$",
+      "id": "fractional-shift",
+      "lean_fragment": "0 < δ → δ < 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The parameters $\\mu,\\delta,y$ are real and satisfy $\\mu>0$, $0<\\delta<1$ and $0<y<1$.",
+      "id": "argument-interval",
+      "lean_fragment": "0 < y → y < 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$F_\\mu(y)^2 > F_{\\mu+\\delta}(y) F_{\\mu-\\delta}(y).$$",
+      "id": "strict-turan-comparison",
+      "lean_fragment": "    ordinaryHypergeometric (𝔸 := ℝ) (-μ) (1 + μ) 1 y ^ 2 >\n      ordinaryHypergeometric (𝔸 := ℝ) (-μ - δ) (1 + μ + δ) 1 y *\n        ordinaryHypergeometric (𝔸 := ℝ) (-μ + δ) (1 + μ - δ) 1 y",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a27f08572e140580709a351e10f4a6012e4e51e6",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the full pointwise strict inequality for the real Gauss hypergeometric function at a central degree and the two real shifted degrees.",
+      "credit": "Dmitry Karp posed Conjecture 4 at SF21 in 2011 and credited Turán with the classical integer-degree inequality. The later Lean refutation is by TrureTuring contributors.",
+      "motivation": "The classical Turán inequality for Legendre polynomials compares neighboring integer degrees. Karp asks whether it persists as the degree and shift vary continuously.",
+      "statement": "For real $\\nu$ and $0<y<1$, let $F_\\nu(y)={}_2F_1(-\\nu,1+\\nu;1;y)$, where ${}_2F_1$ is the Gauss hypergeometric function. Is the following inequality true for every real $\\mu>0$, every real shift $0<\\delta<1$, and every $y$ in this interval?\n\n$$F_\\mu(y)^2 > F_{\\mu+\\delta}(y) F_{\\mu-\\delta}(y).$$",
+      "title": "Karp’s Conjecture 4 on the fractional-degree Legendre Turán inequality"
+    },
+    "zh": {
+      "contribution": "Lean 目标准确表述了实高斯超几何函数在中心次数与两个移位次数处的逐点严格不等式，并保留原文的三个参数范围。",
+      "credit": "Dmitry Karp 在 2011 年 SF21 报告中提出猜想 4，并将经典整数次数不等式归于 Turán。后来的 Lean 否证由 TrureTuring 贡献者给出。",
+      "motivation": "勒让德多项式的经典图兰不等式比较相邻整数次数。Karp 提问，当中心次数与位移都可以连续变化时，这一严格不等式是否仍然成立。",
+      "statement": "对实数 $\\nu$ 和 $0<y<1$，记 $F_\\nu(y)={}_2F_1(-\\nu,1+\\nu;1;y)$，其中 ${}_2F_1$ 是高斯超几何函数。对任意实数 $\\mu>0$、任意实数位移 $0<\\delta<1$ 和该区间内任意 $y$，下列不等式是否成立？\n\n$$F_\\mu(y)^2 > F_{\\mu+\\delta}(y) F_{\\mu-\\delta}(y).$$",
+      "title": "Karp 猜想 4（分数次数勒让德函数的图兰不等式）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-111055-E0AF-KarpSF21FractionalLegendreTuran",
+  "review_scope": {
+    "boundary_cases": "The source leaves μ=0, δ=0, δ=1, y=0 and y=1 outside the hypotheses. At δ=0 or y=0 the corresponding comparison can reduce to equality.",
+    "correspondence": {
+      "conclusion": "The square of the central value strictly exceeds the product of the two shifted values, as a universally quantified proposition.",
+      "correspondence": "Substituting the central and two shifted degrees into the Gauss definition yields the three Lean calls with the same parameters, comparison and domains.",
+      "definitions": "F at real degree ν is the real Gauss hypergeometric function with numerator parameters −ν and 1+ν, denominator parameter one and argument y.",
+      "hypotheses": "All three parameters are real. The central degree is positive, the shift lies strictly between zero and one, and the common argument lies strictly between zero and one.",
+      "reviewer": "site-review-0xMT9x06o5rSs-Oeh4i6mm2LdrjcnBEvWE1y_4MCRHA",
+      "scope": "The target covers the entire SF21 Conjecture 4 as stated. The classical integer-degree statement, the Prékopa–Ninh conjecture, and variants requiring positive values are distinct.",
+      "source_statement": "SF21 PDF page 52, Curious open problems, Conjecture 4 and the Legendre Turán inequality immediately above it. PDF pages 53 and 54 repeat the same slide."
+    },
+    "dependencies": "The frozen proposition imports Mathlib.Analysis.SpecialFunctions.OrdinaryHypergeometric. Its formulation uses ordinary real arithmetic and the standard Gauss function.",
+    "domains": "The universal binders μ, δ and y all have type ℝ. Only the central degree is assumed positive, so the shifted degree μ−δ need not be positive.",
+    "nonvacuity": "The choices μ=1, δ=1/2 and y=1/2 satisfy every hypothesis, and the Gauss function has the regular denominator parameter one in its convergent argument interval.",
+    "preparer": "site-publication-a27f08572e140580709a351e10f4a6012e4e51e6",
+    "reviewer": "site-review-0xMT9x06o5rSs-Oeh4i6mm2LdrjcnBEvWE1y_4MCRHA",
+    "source_sha256": "8352aebe562cfe44f1c7393c378de64d0fe1c0285f2978f17e62fdc2f68f4ed5",
+    "target_digest": "a37dce7a9da6f5edd25a5f327858b3601b8bc8af6769ab15efe2375ac518a061"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dmitry Karp"
+    ],
+    "locator": "PDF page 52, “Curious open problems,” Conjecture 4 and the displayed Legendre Turán inequality immediately above it. The slide is repeated on PDF pages 53–54.",
+    "path": "README.md",
+    "prior_credit": "Karp presented Conjecture 4 at SF21 in 2011 and attributed the integer-degree inequality with shift one to Turán (1946). The TrureTuring contributors’ cited Lean declaration refutes the full conjecture with a rational counterexample.",
+    "revision": "a27f08572e140580709a351e10f4a6012e4e51e6",
+    "sha256": "8352aebe562cfe44f1c7393c378de64d0fe1c0285f2978f17e62fdc2f68f4ed5"
+  },
+  "source_digest": "8352aebe562cfe44f1c7393c378de64d0fe1c0285f2978f17e62fdc2f68f4ed5",
+  "sources": {
+    "README.md": {
+      "sha256": "8352aebe562cfe44f1c7393c378de64d0fe1c0285f2978f17e62fdc2f68f4ed5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.OrdinaryHypergeometric\n\n/-- Karp's SF21 Conjecture 4 on the real Gauss hypergeometric function. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (μ δ y : ℝ), 0 < μ → 0 < δ → δ < 1 → 0 < y → y < 1 →\n    ordinaryHypergeometric (𝔸 := ℝ) (-μ) (1 + μ) 1 y ^ 2 >\n      ordinaryHypergeometric (𝔸 := ℝ) (-μ - δ) (1 + μ + δ) 1 y *\n        ordinaryHypergeometric (𝔸 := ℝ) (-μ + δ) (1 + μ - δ) 1 y\n",
+    "state": "preparing",
+    "target_digest": "a37dce7a9da6f5edd25a5f327858b3601b8bc8af6769ab15efe2375ac518a061"
+  },
+  "target_id": "proposition"
+}
