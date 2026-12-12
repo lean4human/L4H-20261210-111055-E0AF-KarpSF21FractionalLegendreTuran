@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The denominator parameter one avoids singular lower Pochhammer factors. The source remains inside the convergent series interval and excludes y=1.",
+      "clause": "gauss-definition",
+      "conclusion": "Expanding the manuscript shorthand gives the central function and both shifted functions displayed on Karp’s slide.",
+      "definitions": "The numerator parameters are −ν and 1+ν, and the denominator parameter is one. The final argument is y in the real ordinaryHypergeometric function.",
+      "dependencies": "The target imports Mathlib.Analysis.SpecialFunctions.OrdinaryHypergeometric and explicitly selects the real scalar field.",
+      "hypotheses": "The source introduces the function on the open interval 0<y<1. Its numerator parameters may have either sign.",
+      "nonvacuity": "The point y=1/2 can be used with each of the three degrees. The definition is meaningful throughout the stated domain.",
+      "quantifiers": "The manuscript introduces an auxiliary real degree ν. Lean instantiates that degree at μ and the two shifted degrees inside a universal claim.",
+      "scope_and_credit": "The Gauss parameter specialization comes from Karp’s display on SF21 PDF page 52. The symbol F is an abbreviation introduced by the manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The central boundary μ=0 is excluded. A shifted degree μ−δ may be zero or negative because the source gives no lower bound on it.",
+      "clause": "positive-degree",
+      "conclusion": "For each such μ the target asks for the same strict comparison for all admissible δ and y.",
+      "definitions": "The central degree μ determines the numerator parameters −μ and 1+μ and generates both shifted degrees in the comparison.",
+      "dependencies": "The positivity restriction uses ordinary real order. The formula uses the Gauss function without a positive-value or zero-free hypothesis.",
+      "hypotheses": "The source conjecture requires μ>0. The natural-number degrees in the line before Conjecture 4 belong to the classical result.",
+      "nonvacuity": "The choice μ=1 together with δ=1/2 and y=1/2 satisfies the complete domain. Nonintegral central degrees are also admitted.",
+      "quantifiers": "The real binder for μ is universal, and the implication 0 < μ is the corresponding restriction on the central degree.",
+      "scope_and_credit": "Karp states the positive-real extension as Conjecture 4. The preceding integer-degree unit-shift assertion is credited to Turán.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The domain excludes δ=0, where the two sides are equal, and δ=1, the shift in the classical integer-degree statement.",
+      "clause": "fractional-shift",
+      "conclusion": "The right-hand side is the product at the positive and negative shifts of the central degree, evaluated at the same y.",
+      "definitions": "The common real shift produces the degrees μ+δ and μ−δ, with opposite signs in the two pairs of numerator parameters.",
+      "dependencies": "Only real arithmetic forms the plus and minus shifts. The dependency is the same real Gauss function for each factor.",
+      "hypotheses": "Both strict bounds on δ are explicit in the source and are preserved as separate hypotheses in the frozen Lean statement.",
+      "nonvacuity": "The shift δ=1/2 is strictly between the bounds and combines with μ=1 and y=1/2 to give an admissible triple.",
+      "quantifiers": "The universal real binder δ ranges independently, subject to 0 < δ and δ < 1, for each admissible central degree and argument.",
+      "scope_and_credit": "The shift interval is quoted in Karp’s SF21 Conjecture 4 and is distinct from Turán’s classical unit shift.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both y=0 and y=1 are excluded. At y=0 the three normalized Gauss values are one and the strict comparison becomes an equality.",
+      "clause": "argument-interval",
+      "conclusion": "The central value and both shifted values are compared at one common y, as in the source display and frozen manuscript.",
+      "definitions": "The variable y is the argument of the Gauss hypergeometric series in all three terms, with unchanged lower parameter one.",
+      "dependencies": "Mathlib supplies the real hypergeometric series. The argument restriction keeps the target inside its open radius of convergence.",
+      "hypotheses": "The preceding source display gives y in (0,1). Conjecture 4 changes the degree and shift conditions and refers back to that very inequality.",
+      "nonvacuity": "The admissible example y=1/2 with μ=1 and δ=1/2 shows the jointly quantified domain is inhabited.",
+      "quantifiers": "Lean quantifies over every real y satisfying the two strict inequalities, jointly with every admissible μ and δ.",
+      "scope_and_credit": "The y domain is inherited from the display immediately above Conjecture 4 on SF21 PDF page 52, repeated on pages 53 and 54.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both shift endpoints and both argument endpoints are excluded. Equality is insufficient to satisfy the strict comparison at any interior triple.",
+      "clause": "strict-turan-comparison",
+      "conclusion": "The left-hand value is squared. The right-hand two values are multiplied in the displayed order. Lean keeps the direction and strict greater-than sign.",
+      "definitions": "The central numerator pair is (−μ,1+μ). The plus-shift pair is (−μ−δ,1+μ+δ) and the minus-shift pair is (−μ+δ,1+μ−δ).",
+      "dependencies": "The target is expressed only using Mathlib. The fixed TrureTuring result negates the corresponding closed claim and belongs to the separate proof submission.",
+      "hypotheses": "The only input conditions are μ>0, 0<δ<1 and 0<y<1. No condition on the signs of individual Gauss values is imposed.",
+      "nonvacuity": "Admissible triples exist. The fixed later refutation uses the interior point μ=3/2, δ=63/64 and y=4095/4096.",
+      "quantifiers": "The displayed inequality is the conclusion under all three universal real binders and all five strict order hypotheses.",
+      "scope_and_credit": "Karp posed the conjecture in the 2011 slides. The original assertion remains the target, and the later full refutation is credited to TrureTuring contributors.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d4928730eefbcc3f2431f22d61862a82453ccfb35818dc8ffe1222ff50124935",
+  "repository": "lean4human/L4H-20261210-111055-E0AF-KarpSF21FractionalLegendreTuran",
+  "reviewer_operation": "site-review-0xMT9x06o5rSs-Oeh4i6mm2LdrjcnBEvWE1y_4MCRHA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Karp’s SF21 PDF page 52 states Conjecture 4 by referring to the immediately preceding strict Legendre Turán display. The frozen manuscript recovers the complete display from that reference, keeps the argument in the open unit interval, replaces the classical integer degree and unit shift by the conjecture’s positive real degree and strict fractional shift, and introduces F only as notation for the identical real Gauss parameters. The five clauses account for the function, all quantifiers and hypotheses, and the entire strict comparison. The classical integer-degree result and the separately attributed Prékopa–Ninh problem are distinct statements. Pages 53 and 54 repeat the same slide.",
+  "source_digest": "8352aebe562cfe44f1c7393c378de64d0fe1c0285f2978f17e62fdc2f68f4ed5",
+  "target_id": "proposition"
+}

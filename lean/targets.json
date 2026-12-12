@@ -24,6 +24,30 @@
           "value": "该猜想考察次数和位移均取实数时，勒让德多项式的经典图兰不等式能否推广到勒让德函数。"
         }
       },
+      "review": {
+        "boundary_cases": "The source leaves μ=0, δ=0, δ=1, y=0 and y=1 outside the hypotheses. At δ=0 or y=0 the corresponding comparison can reduce to equality.",
+        "correspondence": {
+          "conclusion": "The square of the central value strictly exceeds the product of the two shifted values, as a universally quantified proposition.",
+          "correspondence": "Substituting the central and two shifted degrees into the Gauss definition yields the three Lean calls with the same parameters, comparison and domains.",
+          "definitions": "F at real degree ν is the real Gauss hypergeometric function with numerator parameters −ν and 1+ν, denominator parameter one and argument y.",
+          "hypotheses": "All three parameters are real. The central degree is positive, the shift lies strictly between zero and one, and the common argument lies strictly between zero and one.",
+          "reviewer": "site-review-0xMT9x06o5rSs-Oeh4i6mm2LdrjcnBEvWE1y_4MCRHA",
+          "scope": "The target covers the entire SF21 Conjecture 4 as stated. The classical integer-degree statement, the Prékopa–Ninh conjecture, and variants requiring positive values are distinct.",
+          "source_statement": "SF21 PDF page 52, Curious open problems, Conjecture 4 and the Legendre Turán inequality immediately above it. PDF pages 53 and 54 repeat the same slide."
+        },
+        "dependencies": "The frozen proposition imports Mathlib.Analysis.SpecialFunctions.OrdinaryHypergeometric. Its formulation uses ordinary real arithmetic and the standard Gauss function.",
+        "domains": "The universal binders μ, δ and y all have type ℝ. Only the central degree is assumed positive, so the shifted degree μ−δ need not be positive.",
+        "evidence": {
+          "audit_sha256": "923988aebe42dba360a2cf4d22ed33a7c3b47c017e5fa21494f797b60901ed5d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d4928730eefbcc3f2431f22d61862a82453ccfb35818dc8ffe1222ff50124935"
+        },
+        "nonvacuity": "The choices μ=1, δ=1/2 and y=1/2 satisfy every hypothesis, and the Gauss function has the regular denominator parameter one in its convergent argument interval.",
+        "preparer": "site-publication-a27f08572e140580709a351e10f4a6012e4e51e6",
+        "reviewer": "site-review-0xMT9x06o5rSs-Oeh4i6mm2LdrjcnBEvWE1y_4MCRHA",
+        "source_sha256": "8352aebe562cfe44f1c7393c378de64d0fe1c0285f2978f17e62fdc2f68f4ed5",
+        "target_digest": "a37dce7a9da6f5edd25a5f327858b3601b8bc8af6769ab15efe2375ac518a061"
+      },
       "source": {
         "authors": [
           "Dmitry Karp"
@@ -34,7 +58,7 @@
         "revision": "a27f08572e140580709a351e10f4a6012e4e51e6",
         "sha256": "8352aebe562cfe44f1c7393c378de64d0fe1c0285f2978f17e62fdc2f68f4ed5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a37dce7a9da6f5edd25a5f327858b3601b8bc8af6769ab15efe2375ac518a061"
     }
   }
